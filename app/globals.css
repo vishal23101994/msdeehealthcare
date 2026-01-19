@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ===============================
+   BRAND COLOR SYSTEM
+================================ */
+
+:root {
+  /* Brand */
+  --msdee-primary: #1e6f6a;   /* Teal */
+  --msdee-secondary: #6b1f4a; /* Plum */
+
+  /* HERO */
+  --hero-bg: #0b1028;
+
+  /* LIGHT PAGES */
+  --page-bg: #f7fbfa;        /* very light teal-white */
+  --page-text: #0f172a;      /* dark slate */
+  --muted-text: #475569;
+
+  /* Cards */
+  --card-bg: #ffffff;
+  --card-border: rgba(15, 23, 42, 0.08);
+}
+
+/* ===============================
+   GLOBAL
+================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.6s ease-out forwards;
+}
