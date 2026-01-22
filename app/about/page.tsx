@@ -1,180 +1,177 @@
 export default function AboutPage() {
   return (
-    <section className="bg-[var(--page-bg)] text-[var(--page-text)] pt-32 pb-24">
-      <div className="max-w-7xl mx-auto px-6 space-y-28">
+    <section className="bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a] text-slate-200 pt-32 pb-24">
+      <div className="max-w-7xl mx-auto px-6 space-y-32">
 
         {/* ================= HEADER ================= */}
-        <div className="text-center max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4">
+        <div className="text-center max-w-4xl mx-auto space-y-6">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-white">
             About <span className="text-[var(--msdee-primary)]">MSDEE Healthcare</span>
           </h1>
-          <p className="text-[var(--muted-text)] text-lg italic">
-            "A trusted healthcare outsourcing partner delivering secure,
-            compliant, and scalable support services to healthcare organizations worldwide."
+          <p className="text-lg text-slate-300">
+            A HIPAA-compliant healthcare services organization focused on
+            risk adjustment coding excellence and operational quality.
           </p>
         </div>
 
-        {/* ================= INTRO (TEXT + IMAGE) ================= */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-6">
-            <p className="text-lg">
-              MSDEE Healthcare Services Pvt. Ltd. specializes in delivering
-              end-to-end healthcare support services that enable providers to
-              streamline operations, improve accuracy, and enhance patient outcomes.
-            </p>
-
-            <p className="text-[var(--muted-text)]">
-              Inspired by global outsourcing best practices, we function as an
-              extension of our clients’ teams, managing complex administrative
-              and operational workflows with precision and accountability.
-            </p>
-
-            <p className="text-[var(--muted-text)]">
-              Our delivery model integrates healthcare domain expertise,
-              HIPAA-aligned processes, and scalable engagement frameworks to
-              consistently deliver measurable value.
-            </p>
-
-            {/* Capability pills */}
-            <div className="flex flex-wrap gap-3 pt-2">
-              {["HIPAA-Compliant", "24/7 Operations", "Healthcare Domain Experts", "Scalable Delivery"].map((tag, i) => (
-                <span
-                  key={i}
-                  className="px-4 py-2 rounded-full bg-white border text-sm font-medium hover:shadow transition"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          <img
-            src="/1.png"
-            alt="Healthcare outsourcing team"
-            className="rounded-3xl shadow-xl hover:scale-[1.02] transition duration-300"
-          />
-        </div>
-
-        {/* ================= MISSION & VISION ================= */}
-        {/* ================= MISSION & VISION (IMAGE + TEXT COMBINED) ================= */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-          {/* LEFT IMAGE */}
-          <img
-            src="/2.png"
-            alt="Healthcare collaboration"
-            className="rounded-3xl shadow-xl hover:scale-[1.02] transition duration-300"
-          />
-
-          {/* RIGHT CONTENT */}
-          <div className="space-y-8">
-
-            {/* Mission */}
-            <div className="bg-white border border-[var(--card-border)] rounded-3xl p-10 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold text-[var(--msdee-primary)] mb-4">
-                Our Mission
-              </h3>
-              <p className="text-[var(--muted-text)] leading-relaxed">
-                To empower healthcare organizations by delivering reliable, compliant,
-                and technology-enabled support services that improve operational
-                efficiency, financial performance, and patient satisfaction.
-              </p>
-            </div>
-
-            {/* Vision */}
-            <div className="bg-white border border-[var(--card-border)] rounded-3xl p-10 hover:shadow-xl transition">
-              <h3 className="text-2xl font-bold text-[var(--msdee-primary)] mb-4">
-                Our Vision
-              </h3>
-              <p className="text-[var(--muted-text)] leading-relaxed">
-                To become a globally recognized healthcare outsourcing partner trusted
-                for excellence, transparency, and consistent delivery of measurable
-                results.
-              </p>
-            </div>
-
-          </div>
-        </div>
-
-        {/* ================= CORE VALUES ================= */}
-        <div>
-          <h2 className="text-3xl font-extrabold text-center mb-14">
-            Our <span className="text-[var(--msdee-primary)]">Core Values</span>
-          </h2>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              ["Integrity & Compliance", "Strict adherence to healthcare regulations and ethical standards."],
-              ["Quality & Accuracy", "Multi-layer quality controls ensuring consistent outcomes."],
-              ["Client Partnership", "We operate as an extension of our clients’ teams."],
-              ["Continuous Improvement", "Ongoing optimization to meet evolving healthcare needs."],
-            ].map((v, i) => (
-              <div
-                key={i}
-                className="bg-white border border-[var(--card-border)] rounded-2xl p-8 hover:-translate-y-2 hover:shadow-xl transition duration-300"
-              >
-                <h4 className="font-semibold text-[var(--msdee-primary)] mb-2">
-                  {v[0]}
-                </h4>
-                <p className="text-sm text-[var(--muted-text)]">
-                  {v[1]}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ================= JOURNEY ================= */}
-        <div>
-          <h2 className="text-3xl font-extrabold text-center mb-14">
-            Our <span className="text-[var(--msdee-primary)]">Journey</span>
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
-            {[
-              ["Foundation", "Established with a focus on healthcare support excellence and compliance-driven delivery."],
-              ["Service Expansion", "Expanded across billing, coding, data management, and patient support services."],
-              ["Global Delivery", "Built scalable delivery models with 24/7 global operations."],
-              ["Today", "Trusted healthcare outsourcing partner delivering secure and measurable outcomes."],
-            ].map((step, i) => (
-              <div
-                key={i}
-                className="bg-white border border-[var(--card-border)] rounded-3xl p-8 hover:shadow-xl transition"
-              >
-                <h4 className="text-lg font-semibold text-[var(--msdee-primary)] mb-3">
-                  {step[0]}
-                </h4>
-                <p className="text-[var(--muted-text)] leading-relaxed">
-                  {step[1]}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* ================= PEOPLE & EXPERTISE ================= */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <img
-            src="/3.png"
-            alt="Healthcare operations team"
-            className="rounded-3xl shadow-lg hover:scale-[1.02] transition duration-300"
-          />
-
-          <div>
-            <h2 className="text-3xl font-extrabold mb-6">
-              Our <span className="text-[var(--msdee-primary)]">People & Expertise</span>
+        {/* ================= COMPANY OVERVIEW ================= */}
+        <div className="grid lg:grid-cols-12 gap-16 items-center">
+          {/* TEXT */}
+          <div className="lg:col-span-7 space-y-6">
+            <h2 className="text-3xl font-extrabold text-[var(--msdee-primary)]">
+              Company Overview
             </h2>
+            <div className="w-20 h-1 bg-[var(--msdee-primary)]/40 rounded-full" />
 
-            <p className="text-[var(--muted-text)] leading-relaxed mb-4">
-              Our teams include trained healthcare professionals, certified coders,
-              quality analysts, and support specialists with deep operational expertise.
+            <p className="text-slate-300 leading-relaxed">
+              For over 2+ years, MSDEE Healthcare has been a HIPAA-compliant
+              organization specializing in revenue cycle management services
+              for healthcare providers across the United States.
             </p>
 
-            <p className="text-[var(--muted-text)] leading-relaxed">
-              With a strong focus on compliance, accuracy, and continuous improvement,
-              our people-driven approach ensures consistent delivery of high-quality
-              outcomes aligned with client expectations.
+            <p className="text-slate-300 leading-relaxed">
+              We deliver superior risk adjustment coding and end-to-end RCM
+              solutions that enable our clients to achieve financial goals
+              while maintaining strict regulatory compliance.
             </p>
+
+            <p className="text-slate-300 leading-relaxed">
+              Our delivery model combines certified talent, structured quality
+              governance, and scalable engagement frameworks built for
+              evolving healthcare ecosystems.
+            </p>
+          </div>
+
+          {/* IMAGE */}
+          <div className="lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl shadow-xl group">
+              <img
+                src="/1.png"
+                alt="Healthcare operations team"
+                className="h-[260px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* ================= WHO WE ARE ================= */}
+        <div className="grid lg:grid-cols-12 gap-16 items-center">
+          {/* IMAGE */}
+          <div className="lg:col-span-5 order-2 lg:order-1">
+            <div className="overflow-hidden rounded-3xl shadow-xl group">
+              <img
+                src="/2.png"
+                alt="Risk adjustment coding team"
+                className="h-[260px] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </div>
+
+          {/* TEXT */}
+          <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
+            <h2 className="text-3xl font-extrabold text-[var(--msdee-primary)]">
+              Who We Are
+            </h2>
+            <div className="w-20 h-1 bg-[var(--msdee-primary)]/40 rounded-full" />
+
+            <p className="text-slate-300 leading-relaxed">
+              MSDEE Healthcare is a HIPAA-compliant organization delivering
+              high-quality risk adjustment coding and end-to-end revenue
+              cycle management services.
+            </p>
+
+            <p className="text-slate-300 leading-relaxed">
+              Our teams include certified coders, auditors, and quality
+              analysts who operate with a relentless focus on accuracy,
+              documentation integrity, and audit readiness.
+            </p>
+
+            <p className="text-slate-300 leading-relaxed">
+              We function as a seamless extension of our clients’ operations,
+              aligning closely with project scope, timelines, and
+              performance benchmarks.
+            </p>
+          </div>
+        </div>
+
+        {/* ================= WHY MSDEE ================= */}
+        <div>
+          <h2 className="text-3xl font-extrabold text-center mb-16 text-white">
+            Why <span className="text-[var(--msdee-primary)]">MSDEE Healthcare</span>
+          </h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {[
+              "Industry-leading quality standards of 97%+",
+              "Flexible shift coverage and rapid scaling",
+              "Flexible pricing and engagement models",
+              "Certified and experienced coding teams",
+              "Audit as a Service capability",
+              "Center of Excellence for Risk Adjustment Coding",
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="bg-[#111827] border border-white/10 rounded-3xl p-8
+                           hover:-translate-y-1 hover:bg-[#1f2937] transition-all duration-300"
+              >
+                <p className="text-slate-300 leading-relaxed font-medium">
+                  {item}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ================= VALUE DELIVERY ================= */}
+        <div>
+          <h2 className="text-3xl font-extrabold text-center mb-16 text-white">
+            How We <span className="text-[var(--msdee-primary)]">Deliver Value</span>
+          </h2>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+            {[
+              {
+                title: "Quality-Driven Delivery",
+                desc:
+                  "97%+ quality benchmarks supported by structured audits, feedback loops, and continuous improvement programs.",
+              },
+              {
+                title: "Compliance First",
+                desc:
+                  "HIPAA-aligned processes embedded into every workflow ensuring confidentiality and audit readiness.",
+              },
+              {
+                title: "Scalable Engagement Models",
+                desc:
+                  "Flexible staffing, shift coverage, and pricing aligned with evolving client volumes.",
+              },
+              {
+                title: "Certified Expertise",
+                desc:
+                  "Experienced and certified teams delivering accurate, compliant, and consistent outcomes.",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="bg-[#111827] border border-white/10 rounded-3xl p-8
+                           hover:-translate-y-2 hover:bg-[#1f2937]
+                           transition-all duration-300"
+              >
+                <div className="w-11 h-11 mb-5 rounded-full bg-[var(--msdee-primary)]/20
+                                flex items-center justify-center text-[var(--msdee-primary)]
+                                font-bold">
+                  {i + 1}
+                </div>
+
+                <h3 className="font-semibold text-lg mb-3 text-white">
+                  {item.title}
+                </h3>
+
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
 

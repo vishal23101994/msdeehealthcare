@@ -26,7 +26,7 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
-  /* ===== Three.js ===== */
+  /* ===== Three.js Globe ===== */
   useEffect(() => {
     if (!startAnimation || !mountRef.current) return;
 
@@ -61,17 +61,17 @@ export default function HomePage() {
         color: 0x1e6f6a,
         wireframe: true,
         transparent: true,
-        opacity: 0.4,
+        opacity: 0.35,
       })
     );
-    globe.position.x = 55;
+    globe.position.x = 60;
     globe.rotation.z = THREE.MathUtils.degToRad(23.5);
     scene.add(globe);
 
     const dotsGeometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(600 * 3);
+    const positions = new Float32Array(700 * 3);
     for (let i = 0; i < positions.length; i++) {
-      positions[i] = (Math.random() - 0.5) * 160;
+      positions[i] = (Math.random() - 0.5) * 170;
     }
     dotsGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
@@ -80,16 +80,16 @@ export default function HomePage() {
       new THREE.PointsMaterial({
         color: 0x6b1f4a,
         size: 1,
-        opacity: 0.7,
+        opacity: 0.6,
         transparent: true,
       })
     );
-    dots.position.x = -20;
+    dots.position.x = -30;
     scene.add(dots);
 
     const animate = () => {
-      globe.rotation.y += 0.0007;
-      dots.rotation.y += 0.0004;
+      globe.rotation.y += 0.0006;
+      dots.rotation.y += 0.0003;
       renderer.render(scene, camera);
       frameRef.current = requestAnimationFrame(animate);
     };
@@ -106,26 +106,39 @@ export default function HomePage() {
   return (
     <>
       {/* ================= HERO ================= */}
-      <section className="relative min-h-screen bg-[var(--hero-bg)] pt-28 overflow-hidden">
-        <div className="absolute inset-0 bg-black/30" />
+      <section className="relative min-h-screen pt-28 overflow-hidden
+                          bg-gradient-to-b from-[#0f172a] via-[#1e293b] to-[#0f172a]">
+        <div className="absolute inset-0 bg-black/40" />
         <div ref={mountRef} className="absolute inset-0 hidden lg:block pointer-events-none" />
 
         <div className="relative z-10 min-h-screen flex items-center">
-          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h1 className="text-white text-5xl md:text-6xl font-extrabold mb-6">
-                Seamless Healthcare Support,<br />
-                <span className="text-[var(--msdee-primary)]">Globally Connected</span>
+          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div className="space-y-8">
+              <h1 className="text-white text-5xl md:text-6xl font-extrabold leading-tight">
+                Experts in <br />
+                <span className="text-[var(--msdee-primary)]">
+                  Risk Adjustment Coding
+                </span>
               </h1>
-              <p className="text-white/90 text-lg max-w-xl mb-8">
-                Secure, compliant, and scalable healthcare BPO solutions
-                designed to simplify operations and improve outcomes.
+
+              <p className="text-slate-300 text-lg max-w-xl">
+                Delivering compliant, scalable, and audit-ready healthcare
+                coding solutions for payers and providers.
               </p>
+
               <div className="flex gap-4">
-                <a href="/contact" className="bg-[var(--msdee-primary)] px-8 py-4 rounded-xl text-white font-semibold">
+                <a
+                  href="/contact"
+                  className="bg-[var(--msdee-primary)] px-8 py-4 rounded-xl
+                             text-white font-semibold hover:opacity-90 transition"
+                >
                   Consult Now
                 </a>
-                <a href="/contact" className="border border-white px-8 py-4 rounded-xl text-white font-semibold">
+                <a
+                  href="/contact"
+                  className="border border-white/30 px-8 py-4 rounded-xl
+                             text-white font-semibold hover:bg-white/10 transition"
+                >
                   Contact Us
                 </a>
               </div>
@@ -135,10 +148,38 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= EXPLORE PAGES ================= */}
-      <section className="bg-white py-24">
+      {/* ================= STATS ================= */}
+      <section className="bg-[#0f172a] py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-extrabold text-center mb-16">
+          <div className="grid md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
+            {[
+              ["250+ Coders", "Certified CPC / CRC Professionals"],
+              ["1M+", "Charts Processed Annually"],
+              ["97%+", "Risk Adjustment Coding Accuracy"],
+              ["Compliance", "HIPAA & ISO Aligned"],
+              ["24×7×365", "Global Delivery Model"],
+            ].map(([title, desc], i) => (
+              <div
+                key={i}
+                className="bg-[#111827] border border-white/10 rounded-3xl
+                           p-8 hover:bg-[#1f2937] transition"
+              >
+                <h3 className="text-2xl font-extrabold text-[var(--msdee-primary)] mb-2">
+                  {title}
+                </h3>
+                <p className="text-sm text-slate-300">
+                  {desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= EXPLORE ================= */}
+      <section className="bg-[#1e293b] py-28">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-4xl font-extrabold text-center text-white mb-20">
             Discover <span className="text-[var(--msdee-primary)]">MSDEE Healthcare</span>
           </h2>
 
@@ -147,33 +188,38 @@ export default function HomePage() {
               {
                 title: "About Us",
                 desc:
-                  "Learn about our healthcare-first mindset, compliance-driven culture, and mission to support global healthcare organizations.",
+                  "Learn about our healthcare-first mindset, compliance-driven culture, and operational excellence.",
                 link: "/about",
               },
               {
                 title: "Our Services",
                 desc:
-                  "End-to-end healthcare BPO services including medical billing, coding, data management, and patient support.",
+                  "Specialized risk adjustment, HEDIS abstraction, RADV audits, and QA services.",
                 link: "/services",
               },
               {
                 title: "Why MSDEE",
                 desc:
-                  "Discover what sets us apart — domain expertise, HIPAA-aligned operations, and scalable global delivery.",
+                  "Understand what sets us apart through quality benchmarks and delivery rigor.",
                 link: "/why-us",
               },
             ].map((item, i) => (
               <div
                 key={i}
-                className="bg-[var(--page-bg)] border border-[var(--card-border)] rounded-3xl p-10 hover:-translate-y-2 hover:shadow-xl transition duration-300"
+                className="bg-[#111827] border border-white/10 rounded-3xl
+                           p-10 hover:-translate-y-2 hover:bg-[#1f2937]
+                           transition duration-300"
               >
                 <h3 className="text-xl font-semibold text-[var(--msdee-primary)] mb-4">
                   {item.title}
                 </h3>
-                <p className="text-[var(--muted-text)] mb-6 leading-relaxed">
+                <p className="text-slate-300 mb-6 leading-relaxed">
                   {item.desc}
                 </p>
-                <a href={item.link} className="font-semibold text-[var(--msdee-primary)] hover:underline">
+                <a
+                  href={item.link}
+                  className="font-semibold text-[var(--msdee-primary)] hover:underline"
+                >
                   Explore →
                 </a>
               </div>
@@ -183,9 +229,9 @@ export default function HomePage() {
       </section>
 
       {/* ================= INDUSTRIES ================= */}
-      <section className="bg-[var(--page-bg)] py-24">
+      <section className="bg-[#0f172a] py-24">
         <div className="max-w-7xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-extrabold mb-14">
+          <h2 className="text-4xl font-extrabold text-white mb-14">
             Industries <span className="text-[var(--msdee-primary)]">We Support</span>
           </h2>
 
@@ -198,7 +244,8 @@ export default function HomePage() {
             ].map((item, i) => (
               <div
                 key={i}
-                className="bg-white border border-[var(--card-border)] rounded-2xl p-8 font-semibold"
+                className="bg-[#111827] border border-white/10
+                           rounded-2xl p-8 font-semibold text-slate-200"
               >
                 {item}
               </div>
@@ -207,16 +254,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ================= HEALTHCARE BPO VALUE ================= */}
-      <section className="bg-white py-24">
+      {/* ================= VALUE PROP ================= */}
+      <section className="bg-[#1e293b] py-28">
         <div className="max-w-5xl mx-auto px-6 text-center space-y-6">
-          <h2 className="text-4xl font-extrabold">
-            Purpose-Built for <span className="text-[var(--msdee-primary)]">Healthcare BPO</span>
+          <h2 className="text-4xl font-extrabold text-white">
+            Purpose-Built for{" "}
+            <span className="text-[var(--msdee-primary)]">Healthcare Excellence</span>
           </h2>
-          <p className="text-[var(--muted-text)] text-lg leading-relaxed">
-            MSDEE Healthcare helps organizations reduce administrative overhead,
-            improve operational efficiency, ensure regulatory compliance, and
-            scale healthcare support services without compromising quality.
+          <p className="text-slate-300 text-lg leading-relaxed">
+            MSDEE Healthcare enables organizations to reduce administrative
+            burden, improve coding accuracy, ensure compliance, and scale
+            operations with confidence.
           </p>
         </div>
       </section>
