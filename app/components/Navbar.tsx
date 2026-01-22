@@ -38,13 +38,13 @@ export default function Navbar() {
         {/* ================= LOGO ================= */}
         <Link href="/" className="flex items-center gap-4 group animate-fadeIn">
           <div className="relative">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-teal-400/60 via-cyan-400/40 to-indigo-500/40 blur-[6px] opacity-70 group-hover:opacity-100 transition" />
-            <div className="relative w-11 h-11 rounded-full bg-[#0b1028] border border-white/20 flex items-center justify-center group-hover:scale-105 transition">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-teal-400/60 via-cyan-400/40 to-indigo-500/40 blur-[10px] opacity-70 group-hover:opacity-100 transition" />
+            <div className="relative w-15 h-15 bg-[#0b1028] border border-white/20 flex items-center justify-center group-hover:scale-105 transition">
               <Image
-                src="/logo.png"
+                src="/logo.jpg"
                 alt="MSDEE Healthcare Logo"
-                width={36}
-                height={36}
+                width={55}
+                height={55}
                 className="object-contain"
                 priority
               />
@@ -52,7 +52,7 @@ export default function Navbar() {
           </div>
 
           <div className="leading-tight">
-            <p className="text-lg font-bold text-white group-hover:text-[var(--msdee-primary)] transition">
+            <p className="text-xl font-bold text-white group-hover:text-[var(--msdee-primary)] transition">
               MSDEE Healthcare
             </p>
             <p className="text-xs text-white/60 tracking-wide">
