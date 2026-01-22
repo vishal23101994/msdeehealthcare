@@ -186,9 +186,9 @@ export default function WhyUsPage() {
 
           <div className="flex flex-wrap justify-center items-center gap-16">
             {[
-              "/certifications/hipaa.png",
-              "/certifications/iso-27001.png",
-              "/certifications/soc2.png",
+              "/certifications/hipaa.PNG",
+              "/certifications/iso-27001.PNG",
+              "/certifications/soc2.PNG",
             ].map((src, i) => (
               <img
                 key={i}
