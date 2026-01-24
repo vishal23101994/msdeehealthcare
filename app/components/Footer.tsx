@@ -74,13 +74,13 @@ export default function Footer() {
                 href="mailto:info@msdeehealthcare.com"
                 className="hover:text-white transition"
               >
-                info@msdeehealthcare.com
+                contact@msdee.in
               </a>
             </p>
 
             <p>
               ☎ <span className="text-white">
-                +1 210 452 8253 | +1 726 218 2668
+                +91 9937020879
               </span>
             </p>
           </div>

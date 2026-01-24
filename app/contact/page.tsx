@@ -55,14 +55,14 @@ export default function ContactPage() {
               <p className="text-slate-300">
                 📧 Email:
                 <span className="font-medium text-white">
-                  {" "}info@msdeehealthcare.com
+                  {" "}contact@msdee.in
                 </span>
               </p>
 
               <p className="text-slate-300">
                 ☎ Phone:
                 <span className="font-medium text-white">
-                  {" "}+1 210 452 8253 | +1 726 218 2668
+                  {" "}+91 9937020879
                 </span>
               </p>
             </div>
